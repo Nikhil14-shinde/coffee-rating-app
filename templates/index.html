@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Coffee Rating Application</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 600px; margin: 40px auto; padding: 20px; }
+        h1 { color: #4e3629; border-bottom: 2px solid #d7ccc8; padding-bottom: 10px; }
+        ul { list-style-type: none; padding: 0; }
+        li { display: flex; justify-content: space-between; align-items: center; padding: 12px; margin-bottom: 8px; background: #f5f5f5; border-radius: 4px; }
+        button { background-color: #6f4e37; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; }
+        button:hover { background-color: #4e3629; }
+    </style>
+</head>
+<body>
+
+    <h1>☕ Coffee Rating Board</h1>
+    <p>Vote for your favorite coffee brew below:</p>
+
+    <ul>
+        {% for id, row in coffee_list.iterrows() %}
+        <li>
+            <div>
+                <strong>{{ row['coffee_name'] }}</strong> 
+                <span style="color: #757575; margin-left: 10px;">(Votes: {{ row['rating_count'] }})</span>
+            </div>
+            <a href="{{ url_for('upvote_coffee', coffee_id=id) }}">
+                <button>👍 Rate</button>
+            </a>
+        </li>
+        {% endfor %}
+    </ul>
+
+</body>
+</html>
